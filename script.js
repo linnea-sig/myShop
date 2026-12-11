@@ -12,7 +12,24 @@ const products = [
 ];
 
 const productList = document.querySelector("#product-list");
-const cart = [];
+let cart = [];
+
+
+
+try {
+    const saved = localStorage.getItem("cart");
+    cart = JSON.parse(saved) || []
+} catch (error) {
+    console.log("Could not read saved items");
+}
+
+function save() {
+    const cartText = JSON.stringify(cart);
+    localStorage.setItem("cart", cartText);
+};
+
+
+
 
 function render() {
     productList.textContent = "";
@@ -41,6 +58,7 @@ function render() {
 
             cart.push(cartObject);
             console.log(cart);
+            save();
         });
 
         card.appendChild(productEmoji);
