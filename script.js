@@ -12,8 +12,7 @@ const products = [
 ];
 
 const productList = document.querySelector("#product-list");
-
-
+const cart = [];
 
 function render() {
     productList.textContent = "";
@@ -21,21 +20,36 @@ function render() {
     for (let i = 0; i < products.length; i++) {
         const card = document.createElement("div");
 
+        const productEmoji = document.createElement("p");
+        productEmoji.textContent = products[i].emoji;
+
         const productName = document.createElement("h4");
         productName.textContent = products[i].name;
 
         const productPrice = document.createElement("p");
-        productPrice.textContent = products[i].price;
+        productPrice.textContent = `${products[i].price} kr`;
 
         const addBtn = document.createElement("Button");
         addBtn.textContent = "Add to cart";
 
+        addBtn.addEventListener("click", function() {
+            const cartObject = {
+                id: products[i].id,
+                name: productName.textContent,
+                price: productPrice.textContent
+            };
+
+            cart.push(cartObject);
+            console.log(cart);
+        });
+
+        card.appendChild(productEmoji);
         card.appendChild(productName);
         card.appendChild(productPrice);
         card.appendChild(addBtn);
 
         productList.appendChild(card);
-    }
+    };
 };
 
 render();
