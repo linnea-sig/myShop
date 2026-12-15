@@ -1,0 +1,30 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+
+}
+
+.site-header,
+.content,
+.site-footer {
+    padding: 1rem;;
+}
+
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    gap: 1.5rem;
+}
+
+.card {
+    border: 2px solid rgb(62, 62, 172);
+    border-radius: 20px;
+    padding: 1rem;
+    gap: 0.5rem;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

@@ -36,6 +36,7 @@ function render() {
 
     for (let i = 0; i < products.length; i++) {
         const card = document.createElement("div");
+        card.classList.add("card");
 
         const productEmoji = document.createElement("p");
         productEmoji.textContent = products[i].emoji;
