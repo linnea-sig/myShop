@@ -1,6 +1,8 @@
 const cartList = document.querySelector("#cart-list");
+const totalText = document.querySelector("#total-text");
 
 let cart = [];
+let total = 0;
 
 try {
     const saved = localStorage.getItem("cart");
@@ -21,6 +23,7 @@ console.log(cart)
 
 function render() {
     cartList.textContent = "";
+    total = 0;
 
     for (let i = 0; i < cart.length; i++) {
         const item = document.createElement("div");
@@ -39,8 +42,8 @@ function render() {
 
         removeBtn.addEventListener("click", function() {
             cart.splice(i, 1);
-            render();
             save();
+            render();
             console.log(cart)
         })
 
@@ -50,7 +53,12 @@ function render() {
         item.appendChild(removeBtn);
 
         cartList.appendChild(item);
+
+        total += cart[i].price;
     };
+
+    totalText.textContent = `${total} kr`;
 };
 
 render();
+console.log(total);
