@@ -21,13 +21,13 @@ try {
     cart = JSON.parse(saved) || []
 } catch (error) {
     console.log("Could not read saved items");
+    cart = [];
 }
 
 function save() {
     const cartText = JSON.stringify(cart);
     localStorage.setItem("cart", cartText);
 };
-
 
 
 
@@ -53,8 +53,9 @@ function render() {
         addBtn.addEventListener("click", function() {
             const cartObject = {
                 id: products[i].id,
+                emoji: productEmoji.textContent,
                 name: productName.textContent,
-                price: productPrice.textContent
+                price: products[i].price
             };
 
             cart.push(cartObject);
