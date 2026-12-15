@@ -1,13 +1,13 @@
 * {
     box-sizing: border-box;
     margin: 0;
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 .site-header,
 .content,
 .site-footer {
-    padding: 1rem;;
+    padding: 1rem;
 }
 
 /* Header */
@@ -31,7 +31,7 @@
 .site-header a {
     color: rgb(132, 132, 169);
     text-decoration: none;
-    
+
 }
 
 
@@ -47,18 +47,35 @@
 #product-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    justify-items: center;
+    justify-items: stretch;
     gap: 1.5rem;
 }
 
 .card {
     border: 2px solid rgb(62, 62, 172);
     border-radius: 20px;
+
+    width: auto;
     padding: 1rem;
     gap: 0.5rem;
-    
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+
+/* Desktop */
+@media screen and (min-width: 900px) {
+    #product-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .site-header,
+    .content,
+    .site-footer {
+        padding: 2rem 15rem;
+        ;
+    }
 }
