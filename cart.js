@@ -43,6 +43,7 @@ function render() {
 
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "X";
+        removeBtn.classList.add("remove-button");
 
         removeBtn.addEventListener("click", function() {
             cart.splice(i, 1);

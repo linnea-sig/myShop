@@ -47,8 +47,9 @@ function render() {
         const productPrice = document.createElement("p");
         productPrice.textContent = `${products[i].price} kr`;
 
-        const addBtn = document.createElement("Button");
+        const addBtn = document.createElement("button");
         addBtn.textContent = "Add to cart";
+        addBtn.classList.add("button");
 
         addBtn.addEventListener("click", function() {
             const cartObject = {
