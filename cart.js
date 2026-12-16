@@ -27,6 +27,10 @@ function render() {
 
     for (let i = 0; i < cart.length; i++) {
         const item = document.createElement("div");
+        item.classList.add("item");
+
+        const itemName = document.createElement("div");
+        const itemPrice = document.createElement("div");
 
         const productEmoji = document.createElement("p");
         productEmoji.textContent = cart[i].emoji;
@@ -47,10 +51,13 @@ function render() {
             console.log(cart)
         })
 
-        item.appendChild(productEmoji);
-        item.appendChild(productName);
-        item.appendChild(productPrice);
-        item.appendChild(removeBtn);
+        itemName.appendChild(productEmoji);
+        itemName.appendChild(productName);
+        itemPrice.appendChild(productPrice);
+        itemPrice.appendChild(removeBtn);
+
+        item.appendChild(itemName);
+        item.appendChild(itemPrice);
 
         cartList.appendChild(item);
 

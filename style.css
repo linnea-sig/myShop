@@ -4,10 +4,14 @@
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
+.page {
+    background: rgb(227, 229, 239);
+}
+
 .site-header,
 .content,
 .site-footer {
-    padding: 1rem;
+    padding: 2rem 1rem;
 }
 
 /* Header */
@@ -29,7 +33,7 @@
 }
 
 .site-header a {
-    color: rgb(132, 132, 169);
+    color: rgb(188, 188, 241);
     text-decoration: none;
 
 }
@@ -37,11 +41,11 @@
 
 
 
-/* Main content */
+/* Home page: Main content */
 .content {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 2rem;
 }
 
 #product-list {
@@ -54,6 +58,7 @@
 .card {
     border: 2px solid rgb(62, 62, 172);
     border-radius: 20px;
+    background: white;
 
     width: auto;
     padding: 1rem;
@@ -63,6 +68,43 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+
+
+/* Cart: items */
+#cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    padding-left: 0;
+    width: 100%;
+}
+
+.item {
+    background: white;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    padding: 1.5rem;
+}
+
+.item div {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.summary {
+    border: 2px solid rgb(200, 206, 233);
+    border-radius: 20px;
+    background: white;
+
+    padding: 1.5rem;
 }
 
 
