@@ -81,6 +81,12 @@
 
 
 /* Cart: items */
+.cart-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
 #cart-list {
     display: flex;
     flex-direction: column;
@@ -110,10 +116,10 @@
 }
 
 .remove-button {
-    border: 2px solid rgb(172, 62, 62);
+    border: 2px solid rgb(255, 0, 0);
     border-radius: 12px;
-    background: rgb(172, 62, 62);
-    color: white;
+    background: rgba(255, 201, 201, 0.6);
+    color: rgb(255, 0, 0);
     width: 2.5rem;
     height: 2.5rem;
 }
@@ -129,6 +135,8 @@
 
 /* Desktop */
 @media screen and (min-width: 900px) {
+    /* Shop */
+    
     #product-list {
         grid-template-columns: repeat(4, 1fr);
     }
@@ -136,6 +144,19 @@
     .site-header,
     .content,
     .site-footer {
-        padding: 2rem 15rem;
+        padding: 2rem 10rem;
+    }
+
+
+
+    /* Cart */
+    .cart-content {
+        flex-direction: row;
+    }
+
+    .summary {
+        height: auto;
+        width: 40%;
+        align-self: start;
     }
 }
